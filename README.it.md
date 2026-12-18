@@ -65,19 +65,11 @@ Le regole che non si devono rompere le fa rispettare un programma, non la buona 
 
 Il lavoro è diviso in fasi. Ognuna si chiude con un **cancello**: il tuo *sì*. Il motore lo registra insieme all'**impronta** (hash) dei file che hai visto. Se un file cambia dopo il sì, l'approvazione non vale più: *modificato* non è *approvato*.
 
-```mermaid
-flowchart LR
-    P0["<b>0 · Ciak</b><br/>progetto, tetto di spesa"]:::now
-    P1["<b>1 · Idea</b><br/>intervista → brief"]
-    P2["<b>2 · Stile</b><br/>dai tuoi esempi"]
-    P3["<b>3 · Elementi</b><br/>personaggi, prodotti, luoghi"]
-    P4["<b>4 · Storia</b><br/>sceneggiatura + critica del ritmo"]
-    P5["<b>5 · Storyboard</b><br/>inquadrature, camera, durate"]
-    P6["<b>6 · Pacchetto</b><br/>prompt per il modello scelto"]
-    P7["<b>7 · Ripresa</b><br/>generazione, controllo del take"]
-    P0 -->|sì| P1 -->|sì| P2 -->|sì| P3 -->|sì| P4 -->|sì| P5 -->|sì| P6 -->|sì, a ogni spesa| P7
-    classDef now stroke:#C9A227,stroke-width:3px
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/phases-it-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/phases-it-light.svg">
+  <img alt="Le otto fasi, da Ciak a Ripresa: ognuna si chiude con il tuo sì. La fase 0 è disponibile." src="assets/phases-it-light.svg" width="100%">
+</picture>
 
 | # | Fase | Che cosa succede | Cancello |
 |:-:|---|---|---|

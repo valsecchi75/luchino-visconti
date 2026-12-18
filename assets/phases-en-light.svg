@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="214" viewBox="0 0 1280 214" role="img" aria-label="each phase closes with your yes">
+<rect width="1280" height="214" rx="10" fill="#F5F0E6"/>
+<rect x="31" y="40" width="140" height="130" rx="8" fill="#FBF8F2" stroke="#8A6A12" stroke-width="2.5"/>
+<text x="45" y="70" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" fill="#8A6A12">00</text>
+<text x="45" y="102" font-family="Georgia,'Times New Roman',serif" font-size="21" fill="#1A1714">Ciak</text>
+<text x="45" y="132" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" letter-spacing="1.5" fill="#6B6257">GATE</text>
+<text x="45" y="150" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11.5" fill="#1A1714">spending cap</text>
+<path d="M175.0 100 L181.0 105 L175.0 110" fill="none" stroke="#8A6A12" stroke-width="1.6"/>
+<rect x="185" y="40" width="140" height="130" rx="8" fill="#FBF8F2" stroke="#D8CFBF" stroke-width="1.2"/>
+<text x="199" y="70" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" fill="#8A6A12">01</text>
+<text x="199" y="102" font-family="Georgia,'Times New Roman',serif" font-size="21" fill="#1A1714">Idea</text>
+<text x="199" y="132" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" letter-spacing="1.5" fill="#6B6257">GATE</text>
+<text x="199" y="150" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11.5" fill="#1A1714">brief</text>
+<path d="M329.0 100 L335.0 105 L329.0 110" fill="none" stroke="#8A6A12" stroke-width="1.6"/>
+<rect x="339" y="40" width="140" height="130" rx="8" fill="#FBF8F2" stroke="#D8CFBF" stroke-width="1.2"/>
+<text x="353" y="70" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" fill="#8A6A12">02</text>
+<text x="353" y="102" font-family="Georgia,'Times New Roman',serif" font-size="21" fill="#1A1714">Style</text>
+<text x="353" y="132" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" letter-spacing="1.5" fill="#6B6257">GATE</text>
+<text x="353" y="150" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11.5" fill="#1A1714">style</text>
+<path d="M483.0 100 L489.0 105 L483.0 110" fill="none" stroke="#8A6A12" stroke-width="1.6"/>
+<rect x="493" y="40" width="140" height="130" rx="8" fill="#FBF8F2" stroke="#D8CFBF" stroke-width="1.2"/>
+<text x="507" y="70" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" fill="#8A6A12">03</text>
+<text x="507" y="102" font-family="Georgia,'Times New Roman',serif" font-size="21" fill="#1A1714">Elements</text>
+<text x="507" y="132" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" letter-spacing="1.5" fill="#6B6257">GATE</text>
+<text x="507" y="150" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11.5" fill="#1A1714">each element</text>
+<path d="M637.0 100 L643.0 105 L637.0 110" fill="none" stroke="#8A6A12" stroke-width="1.6"/>
+<rect x="647" y="40" width="140" height="130" rx="8" fill="#FBF8F2" stroke="#D8CFBF" stroke-width="1.2"/>
+<text x="661" y="70" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" fill="#8A6A12">04</text>
+<text x="661" y="102" font-family="Georgia,'Times New Roman',serif" font-size="21" fill="#1A1714">Story</text>
+<text x="661" y="132" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" letter-spacing="1.5" fill="#6B6257">GATE</text>
+<text x="661" y="150" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11.5" fill="#1A1714">story</text>
+<path d="M791.0 100 L797.0 105 L791.0 110" fill="none" stroke="#8A6A12" stroke-width="1.6"/>
+<rect x="801" y="40" width="140" height="130" rx="8" fill="#FBF8F2" stroke="#D8CFBF" stroke-width="1.2"/>
+<text x="815" y="70" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" fill="#8A6A12">05</text>
+<text x="815" y="102" font-family="Georgia,'Times New Roman',serif" font-size="21" fill="#1A1714">Storyboard</text>
+<text x="815" y="132" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" letter-spacing="1.5" fill="#6B6257">GATE</text>
+<text x="815" y="150" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11.5" fill="#1A1714">storyboard</text>
+<path d="M945.0 100 L951.0 105 L945.0 110" fill="none" stroke="#8A6A12" stroke-width="1.6"/>
+<rect x="955" y="40" width="140" height="130" rx="8" fill="#FBF8F2" stroke="#D8CFBF" stroke-width="1.2"/>
+<text x="969" y="70" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" fill="#8A6A12">06</text>
+<text x="969" y="102" font-family="Georgia,'Times New Roman',serif" font-size="21" fill="#1A1714">Package</text>
+<text x="969" y="132" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" letter-spacing="1.5" fill="#6B6257">GATE</text>
+<text x="969" y="150" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11.5" fill="#1A1714">every spend</text>
+<path d="M1099.0 100 L1105.0 105 L1099.0 110" fill="none" stroke="#8A6A12" stroke-width="1.6"/>
+<rect x="1109" y="40" width="140" height="130" rx="8" fill="#FBF8F2" stroke="#D8CFBF" stroke-width="1.2"/>
+<text x="1123" y="70" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="15" fill="#8A6A12">07</text>
+<text x="1123" y="102" font-family="Georgia,'Times New Roman',serif" font-size="21" fill="#1A1714">Shoot</text>
+<text x="1123" y="132" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" letter-spacing="1.5" fill="#6B6257">GATE</text>
+<text x="1123" y="150" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11.5" fill="#1A1714">every clip</text>
+<text x="31" y="200" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="12" fill="#8A6A12">● available</text>
+<text x="171" y="200" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="12" fill="#6B6257">each phase closes with your yes</text>
+</svg>

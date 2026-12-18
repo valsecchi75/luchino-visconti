@@ -65,19 +65,11 @@ The rules that must not break are enforced by a program, not by the model's good
 
 The work is split into phases. Each one ends at a **gate**: your *yes*. The engine records it together with the **fingerprint** (hash) of the files you saw. If a file changes after your yes, the approval no longer holds: *modified* is not *approved*.
 
-```mermaid
-flowchart LR
-    P0["<b>0 · Ciak</b><br/>project, spending cap"]:::now
-    P1["<b>1 · Idea</b><br/>interview → brief"]
-    P2["<b>2 · Style</b><br/>from your examples"]
-    P3["<b>3 · Elements</b><br/>characters, products, places"]
-    P4["<b>4 · Story</b><br/>script + pacing critique"]
-    P5["<b>5 · Storyboard</b><br/>shots, camera, timing"]
-    P6["<b>6 · Package</b><br/>prompt for the chosen model"]
-    P7["<b>7 · Shoot</b><br/>generate, check the take"]
-    P0 -->|yes| P1 -->|yes| P2 -->|yes| P3 -->|yes| P4 -->|yes| P5 -->|yes| P6 -->|yes, per spend| P7
-    classDef now stroke:#C9A227,stroke-width:3px
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/phases-en-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/phases-en-light.svg">
+  <img alt="The eight phases, from Ciak to Shoot: each one closes with your yes. Phase 0 is available." src="assets/phases-en-light.svg" width="100%">
+</picture>
 
 | # | Phase | What happens | Gate |
 |:-:|---|---|---|
