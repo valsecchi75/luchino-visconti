@@ -1,0 +1,7 @@
+{
+  "name": "visconti",
+  "version": "0.1.0",
+  "description": "Dall'idea alle clip video generate con l'AI: progetto, budget, approvazioni, archivio.",
+  "skills": "./skills/",
+  "hooks": {}
+}

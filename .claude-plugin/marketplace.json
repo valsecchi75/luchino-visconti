@@ -1,0 +1,12 @@
+{
+  "name": "luchino-visconti",
+  "owner": {
+    "name": "luchino-visconti"
+  },
+  "plugins": [
+    {
+      "name": "visconti",
+      "source": "./"
+    }
+  ]
+}
