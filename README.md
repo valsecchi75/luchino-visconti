@@ -1,162 +1,251 @@
-# Luchino Visconti
+<div align="center">
 
-**Un regista di produzione per i video fatti con l'AI.** Porta una persona dall'idea alle clip finite (pubblicità, UGC, cortometraggio, film) con una conversazione a domande e risposte, dentro l'editor in cui lavora già: Claude Code o Codex.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img alt="Luchino Visconti: idea, story, storyboard, clip. For Claude Code and Codex." src="assets/banner-light.svg" width="100%">
+</picture>
 
-Non è un generatore di video. È il sistema che sta intorno ai generatori: tiene ordinato il progetto, chiede il permesso prima di ogni passo importante, ricorda che cosa è stato approvato e ferma la spesa quando supera il tetto che hai deciso tu.
+**English** · [Italiano](README.it.md)
 
-> **Versione 0.1.0: le fondamenta.** Oggi ci sono il motore e il comando d'inizio `/ciak`: aprono un progetto, fissano il tetto di spesa, registrano le approvazioni e dicono a che punto sei. Le fasi creative (idea, stile, storia, storyboard, ripresa) arrivano con le prossime versioni. In questa versione **nessun comando genera immagini o video, va in rete o spende denaro.**
+### A production director for AI-made video, living inside your code editor.
+
+From the first idea to approved clips (ads, UGC, short films, features) through a guided conversation in **Claude Code** or **Codex**.
+
+[![Version](https://img.shields.io/badge/version-0.1.0-C9A227?style=flat-square)](#roadmap)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1A1714?style=flat-square)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1A1714?style=flat-square)](#install)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-1A1714?style=flat-square)](#safety-and-privacy)
+[![Tests: 196](https://img.shields.io/badge/tests-196-1A1714?style=flat-square)](#tests)
+
+[Why](#why) · [How it works](#how-it-works) · [Install](#install) · [Commands](#the-engine) · [Safety](#safety-and-privacy) · [Roadmap](#roadmap)
+
+</div>
 
 ---
 
-## Perché esiste
+> [!NOTE]
+> **Version 0.1.0 lays the foundations.** It ships the engine and the `/ciak` start command. Together they open a project, set a spending cap, record approvals and tell you where you are.
+> The creative phases (idea, style, story, storyboard, shooting) come in later versions.
+> In this version **no command generates images or video, goes online or spends money.**
 
-Chi produce un video con l'AI oggi salta da una chat all'altra: un prompt qui, un'immagine di riferimento là, un take buono che una settimana dopo non si ritrova. Il lavoro si perde tra una sessione e l'altra, e il modello linguistico, nelle conversazioni lunghe, dimentica le regole.
+## Why
 
-Luchino Visconti mette ordine con tre idee.
+Making a video with AI today means jumping between chats: a prompt here, a reference image there, a good take that you cannot find a week later. Work gets lost between sessions. In long conversations, the language model forgets the rules.
 
-1. **Un archivio che dura.** Stile, personaggi, prodotti e luoghi approvati una volta restano in una libreria e si riusano in tutti i video dello stesso progetto.
-2. **Lo stato sta nei file, non nella memoria della chat.** Che cosa esiste, che cosa è approvato e che cosa manca lo calcola il motore leggendo il disco. Si riprende un lavoro in una chat nuova, o in un altro strumento, senza perdere niente.
-3. **Le regole che non si devono rompere le fa rispettare un programma, non la buona volontà del modello.** Il modello conversa; il motore controlla.
+Luchino Visconti is not a video generator. It is the system *around* the generators, built on three ideas:
 
-## Come funziona
+<table>
+<tr>
+<td width="33%" valign="top">
 
-Il lavoro è diviso in fasi. Ognuna si chiude con un **cancello**: il tuo sì, che il motore registra insieme all'**impronta** (hash) dei file che hai visto. Se un file cambia dopo il sì, l'approvazione non vale più: «modificato» non è «approvato».
+**An archive that lasts**
 
-| # | Fase | Che cosa succede | Cancello |
-|---|---|---|---|
-| 0 | Avvio (`/ciak`) | Progetto nuovo o già aperto; tetto di spesa; a che punto siamo | il tetto di spesa |
-| 1 | Idea | Un'intervista, una domanda alla volta, con risposte proposte. Ne esce il brief | il brief |
-| 2 | Stile | Dagli esempi che mandi al blocco di stile, con un'immagine di prova | lo stile |
-| 3 | Elementi | Schede di personaggi, prodotti, oggetti e luoghi | una per elemento |
-| 4 | Storia | Soggetto e sceneggiatura, poi una critica indipendente del ritmo | la storia |
-| 5 | Storyboard | Inquadrature con durata, camera, azione, emozione, elementi in scena | lo storyboard |
-| 6 | Pacchetto | Ogni inquadratura tradotta nel prompt del modello scelto, con le referenze | ogni spesa |
-| 7 | Ripresa | Generazione, controllo del take, rifacimenti limitati | ogni clip |
+Style, characters, products and locations are approved once. They then stay in a library and get reused in every video of the same project.
 
-**In questa versione c'è la fase 0.** Le altre sono il progetto delle prossime versioni.
+</td>
+<td width="33%" valign="top">
 
-Tra un cancello e l'altro il sistema lavora da solo; si ferma solo ai cancelli.
+**State lives in files**
 
-## Che cosa c'è in questa versione
+What exists, what is approved and what is missing is computed by the engine from what is on disk, not taken from chat memory. Resume in a new chat, or in another tool, and nothing is lost.
 
-### Il motore
+</td>
+<td width="33%" valign="top">
 
-Un programma a riga di comando in Python, **solo libreria standard**: non c'è niente da installare oltre a Python. Sta in `skills/ciak/scripts/visconti.py`.
+**Rules enforced by code**
 
-| Comando | Che cosa fa |
-|---|---|
-| `new-project "<cartella>" --name "<nome>"` | Crea un progetto: il file `visconti.json`, la cartella dei registri e un `.gitignore` che tiene fuori chiavi e file pesanti |
-| `new-production "<nome>"` | Apre una produzione (un singolo video) dentro il progetto, con le sue cartelle di lavoro |
-| `budget set <importo> --words="<parole>"` | Fissa il tetto di spesa, in dollari, e registra le tue parole esatte |
-| `approve <che cosa> "<percorso>" --production <id> --words="<parole>"` | Registra un sì: che cosa, le tue parole, la data e l'impronta di ogni file approvato |
-| `spend` | Quanto è stato speso, quanto resta, per quale produzione |
-| `status` | Lo stato del progetto e il passo successivo, ricavati dai file. Con `--json` lo dà in JSON |
-| `keys check` | Quali chiavi dei servizi ci sono e quali mancano: solo i nomi, mai i valori |
-| `keys set <NOME>` | Salva una chiave. Lo lanci tu nel tuo terminale (su Windows: PowerShell o Windows Terminal, non Git Bash): il valore si scrive senza vederlo e non passa mai dalla chat |
-| `doctor` | Controlla il computer: Python, ffmpeg, la cartella dell'utente, il file delle chiavi |
+The rules that must not break are enforced by a program, not by the model's good intentions. The model talks; the engine checks.
 
-`--project "<cartella>"` dice in quale progetto lavorare e va scritto **prima** del comando. Ogni comando ha il suo aiuto: `<comando> --help`.
+</td>
+</tr>
+</table>
 
-Il motore esce con `0` quando riesce. Quando un comando non riesce scrive una riga che comincia con `ERRORE:` ed esce con `2` (comando scritto male, o operazione che non si può fare, compresi gli errori del disco) o con `3` (un file dello stato è danneggiato, o un errore inatteso). L'uscita `1` è riservata ai cancelli di spesa, che arrivano con le prossime versioni. Lanciato senza comando, il motore mostra l'aiuto.
+## How it works
 
-### La skill `ciak`
+The work is split into phases. Each one ends at a **gate**: your *yes*. The engine records it together with the **fingerprint** (hash) of the files you saw. If a file changes after your yes, the approval no longer holds: *modified* is not *approved*.
 
-`skills/ciak/SKILL.md` insegna all'agente come condurre la conversazione: una domanda per messaggio, parole semplici, il motore lanciato per ogni cosa che conta e il risultato riferito senza aggirare gli errori. In Claude Code si richiama con `/visconti:ciak` o con `/ciak`; in entrambi gli strumenti parte anche quando scrivi «ciak» o dici che vuoi fare un video.
-
-Due file di riferimento spiegano che cosa cambia tra Claude Code e Codex (permessi, sandbox, come si richiama una skill).
-
-### I registri
-
-Ogni progetto ha una cartella `registro/` per i file a sola aggiunta. `approvals.jsonl` nasce al primo sì, e anche fissare il tetto di spesa è un sì. I registri della spesa (`spend.jsonl`) e dei lavori mandati ai modelli (`jobs.jsonl`) arrivano con la generazione. Li scrive solo il motore; quello che ci entra non si riscrive. Così resta sempre la traccia di chi ha detto sì, a che cosa e con quali parole.
-
-### Com'è fatto un progetto
-
-```
-<progetto>/
-  visconti.json          nome, data, firma, tetto di spesa
-  libreria/              stile, personaggi, oggetti, luoghi (riusabili)
-  produzioni/
-    <AAAA-MM-GG>-<nome>/
-      01-idea/  02-storia/  03-storyboard/  04-pacchetti/  05-riprese/  clip-approvate/
-  registro/              approvazioni e spesa, scritti solo dal motore
-  .gitignore             esclude chiavi e riprese
+```mermaid
+flowchart LR
+    P0["<b>0 · Ciak</b><br/>project, spending cap"]:::now
+    P1["<b>1 · Idea</b><br/>interview → brief"]
+    P2["<b>2 · Style</b><br/>from your examples"]
+    P3["<b>3 · Elements</b><br/>characters, products, places"]
+    P4["<b>4 · Story</b><br/>script + pacing critique"]
+    P5["<b>5 · Storyboard</b><br/>shots, camera, timing"]
+    P6["<b>6 · Package</b><br/>prompt for the chosen model"]
+    P7["<b>7 · Shoot</b><br/>generate, check the take"]
+    P0 -->|yes| P1 -->|yes| P2 -->|yes| P3 -->|yes| P4 -->|yes| P5 -->|yes| P6 -->|yes, per spend| P7
+    classDef now stroke:#C9A227,stroke-width:3px
 ```
 
-## Sicurezza e riservatezza
+| # | Phase | What happens | Gate |
+|:-:|---|---|---|
+| **0** | **Start (`/ciak`)** | **New or existing project, spending cap, where you are** | **the spending cap** ✅ *available* |
+| 1 | Idea | An interview, one question at a time, with suggested answers. Out comes the brief | the brief |
+| 2 | Style | From the examples you send to a style block, with a test image | the style |
+| 3 | Elements | Sheets for characters, products, props and locations | one per element |
+| 4 | Story | Treatment and script, then an independent critique of the pacing | the story |
+| 5 | Storyboard | Shots with duration, camera, action, emotion, elements in frame | the storyboard |
+| 6 | Package | Each shot translated into the prompt of the chosen model, with references | every spend |
+| 7 | Shoot | Generation, take check, limited retakes | every clip |
 
-- **Il plugin è gratuito e non incassa niente.** Non contiene sistemi di pagamento. Il «tetto di spesa» è un limite che metti tu a quanto vuoi spendere nei servizi di generazione che userai con le tue chiavi: serve a fermare la spesa, non a farla.
-- **In questa versione nessun comando va in rete.** Il motore legge e scrive solo file sul tuo computer.
-- **Le chiavi non passano mai dalla chat.** Le scrivi tu nel terminale con `keys set`, senza vederle. Stanno fuori da ogni progetto, nella tua cartella utente (`~/.luchino-visconti/`). Il motore mostra solo i nomi delle chiavi, mai i valori; `doctor` controlla che il file ci sia, senza aprirlo.
-- **Le chiavi sono salvate in un file di testo semplice** (`~/.luchino-visconti/secrets/chiavi.env`). Altrove il motore lo rende leggibile solo da te; su Windows vale la protezione della tua cartella utente. La cartella si può spostare con la variabile d'ambiente `VISCONTI_HOME`.
-- **Se scrivi una chiave in chat,** la skill ti dice di non farlo, non la ripete e ti indica come salvarla in modo corretto.
-- **Niente di nascosto.** Nessuna telemetria, nessuna dipendenza esterna, nessun codice scaricato all'avvio. Il codice è tutto qui, leggibile.
-- **Nessun nome nei progetti.** Se non indichi chi firma, progetti e approvazioni sono firmati «Luchino Visconti».
-- **Le tue parole restano nel progetto.** Ogni sì viene registrato con le parole esatte che hai scritto, in `registro/`. Se metti un progetto sotto git e lo pubblichi, pubblichi anche quelle.
+Between gates the system works on its own; it stops only at the gates.
 
-## Installazione
+## Install
 
-Serve **Python 3.10 o superiore**. Per le fasi video future servirà anche **ffmpeg**; `doctor` ti dice se lo trova.
+You need **Python 3.10 or later**. The video phases coming later will also need **ffmpeg**; `doctor` tells you whether it can find it.
 
-Scarica il repository in una cartella del tuo computer:
-
-```
+```bash
 git clone https://github.com/valsecchi75/luchino-visconti.git
 ```
 
-### In Claude Code
+<details open>
+<summary><b>Claude Code</b></summary>
 
-```
-claude plugin marketplace add "<cartella di luchino-visconti>"
+```bash
+claude plugin marketplace add "<path to luchino-visconti>"
 claude plugin install visconti@luchino-visconti
 ```
 
-Poi, in una sessione, scrivi `/visconti:ciak` (o `/ciak`).
+Then, in a session, type `/visconti:ciak` (or `/ciak`).
 
-Claude Code chiede il permesso prima di lanciare il motore. Se vuoi evitarlo per i soli comandi del motore, puoi aggiungere una regola di permesso limitata a `visconti.py`.
+Claude Code asks for permission before running the engine. To skip the prompt for the engine only, add a permission rule limited to `visconti.py`.
 
-### In Codex
+</details>
 
-```
-codex plugin marketplace add "<cartella di luchino-visconti>"
+<details open>
+<summary><b>Codex</b></summary>
+
+```bash
+codex plugin marketplace add "<path to luchino-visconti>"
 codex plugin add visconti@luchino-visconti
 ```
 
-Codex lavora su una copia fatta al momento dell'installazione: dopo un aggiornamento del repository va reinstallato.
+Codex works on a copy made at install time: reinstall after updating the repository.
+Codex's default sandbox cannot write to `~/.luchino-visconti/`, where keys are stored, so run `keys set` in a regular terminal.
 
-Nota: la sandbox predefinita di Codex non permette di scrivere nella cartella utente `~/.luchino-visconti/`, dove stanno le chiavi. `keys set` va lanciato in un terminale normale.
+</details>
 
-### Usare il motore da solo
+<details>
+<summary><b>The engine on its own, without an agent</b></summary>
 
-Il motore funziona anche senza nessun agente:
-
-```
+```bash
 python "skills/ciak/scripts/visconti.py" doctor
-python "skills/ciak/scripts/visconti.py" new-project "D:/Lavori/Spot lattina" --name "Spot lattina"
-python "skills/ciak/scripts/visconti.py" --project "D:/Lavori/Spot lattina" status
+python "skills/ciak/scripts/visconti.py" new-project "D:/Work/Can spot" --name "Can spot"
+python "skills/ciak/scripts/visconti.py" --project "D:/Work/Can spot" status
 ```
 
-## Test
+</details>
 
-Dalla radice del repository:
+> [!IMPORTANT]
+> In this version **the conversation, the engine's messages and the project folders are in Italian.** The code and the JSON field names are in plain English.
+
+## What is in this version
+
+### The engine
+
+A command-line program in Python, **standard library only**: there is nothing to install beyond Python. It lives in `skills/ciak/scripts/visconti.py`.
+
+| Command | What it does |
+|---|---|
+| `new-project "<folder>" --name "<name>"` | Creates a project: `visconti.json`, the register folder and a `.gitignore` that keeps keys and heavy files out |
+| `new-production "<name>"` | Opens a production (a single video) inside the project, with its working folders |
+| `budget set <amount> --words="<words>"` | Sets the spending cap, in US dollars, and records your exact words |
+| `approve <what> "<path>" --production <id> --words="<words>"` | Records a yes: what, your words, the date and the fingerprint of every approved file |
+| `spend` | How much has been spent, how much is left, per production |
+| `status` | Project state and next step, computed from the files. `--json` for JSON |
+| `keys check` | Which service keys are present and which are missing: names only, never values |
+| `keys set <NAME>` | Stores a key. You run it in your own terminal (on Windows: PowerShell or Windows Terminal, not Git Bash). The value is typed hidden and never passes through the chat |
+| `doctor` | Checks the computer: Python, ffmpeg, the user folder, the key file |
+
+<details>
+<summary><b>Options and exit codes</b></summary>
+
+- `--project "<folder>"` picks the project and goes **before** the command. Every command has its own help: `<command> --help`.
+- `0` means success.
+- On failure the engine prints one line starting with `ERRORE:` and exits with:
+  - `2`: wrong usage, or an operation that cannot be done, disk errors included;
+  - `3`: a state file is damaged, or an unexpected error.
+- Exit code `1` is reserved for the spending gates coming in later versions.
+- Run without a command, the engine shows its help.
+
+</details>
+
+### The `ciak` skill
+
+`skills/ciak/SKILL.md` teaches the agent how to lead the conversation:
+- one question per message, in plain words;
+- the engine runs for everything that matters;
+- the result is reported back, and errors are never worked around.
+
+In Claude Code you call it with `/visconti:ciak` or `/ciak`. In both tools it also starts when you write «ciak» or say you want to make a video.
+
+Two reference files explain what differs between Claude Code and Codex: permissions, sandbox, and how a skill is called.
+
+<details>
+<summary><b>The registers, and how a project is laid out</b></summary>
+
+Each project has a `registro/` folder for append-only files.
+- `approvals.jsonl` is created at the first yes; setting the spending cap counts as a yes.
+- The registers for spending (`spend.jsonl`) and for jobs sent to models (`jobs.jsonl`) come with generation.
+- Only the engine writes to them, and what goes in is never rewritten. There is always a trace of who said yes, to what, and with which words.
 
 ```
+<project>/
+  visconti.json          name, date, signature, spending cap
+  libreria/              style, characters, props, locations (reusable)
+  produzioni/
+    <YYYY-MM-DD>-<name>/
+      01-idea/  02-storia/  03-storyboard/  04-pacchetti/  05-riprese/  clip-approvate/
+  registro/              approvals and spending, written only by the engine
+  .gitignore             keeps keys and shoots out
+```
+
+</details>
+
+## Safety and privacy
+
+> [!TIP]
+> **Free, and it charges nothing.** The plugin contains no payment system. The *spending cap* is a limit you set on what you are willing to spend at the generation services you will use with your own keys. It exists to stop spending, not to make it happen.
+
+- **In this version no command goes online.** The engine only reads and writes files on your computer.
+- **Keys never pass through the chat.**
+  - You type them in your terminal with `keys set`, without seeing them.
+  - They live outside every project, in your user folder (`~/.luchino-visconti/`).
+  - The engine shows key names, never values. `doctor` checks that the key file exists without opening it.
+- **Keys are stored in a plain text file** (`~/.luchino-visconti/secrets/chiavi.env`).
+  - On systems other than Windows, the engine makes it readable by you only.
+  - On Windows it is protected by your user folder.
+  - The `VISCONTI_HOME` environment variable moves the folder.
+- **If you paste a key into the chat,** the skill tells you not to, does not repeat it, and shows you the right way to store it.
+- **Nothing hidden.** No telemetry, no external dependencies, no code downloaded at start-up. All the code is here, readable.
+- **No names in projects.** If you do not say who signs, projects and approvals are signed «Luchino Visconti».
+- **Your words stay in the project.** Every yes is recorded in `registro/` with the exact words you wrote. If you put a project under git and publish it, you publish those too.
+
+## Tests
+
+From the repository root:
+
+```bash
 python -m unittest discover -s tests -v
 ```
 
-Sono 196 test. Su Windows uno viene saltato, perché lì i permessi dei file del tipo `0o600` non esistono.
+196 tests. On Windows one is skipped, because `0o600`-style file permissions do not exist there.
 
-## Che cosa arriva dopo
+## Roadmap
 
-- **La fetta stretta:** uno spot di 15 secondi dall'idea alla clip approvata, con la generazione fatta a mano dalla persona: idea, stile, scheda prodotto, storia, storyboard, pacchetto, controllo del take.
-- **Il registro dei modelli e la prima generazione via API**, con un codice di conferma prima di ogni spesa e il costo scritto accanto a ogni file.
-- **I provini:** un dizionario delle inquadrature, provato modello per modello.
-- **La bacheca:** una pagina che mostra libreria, produzioni, storyboard, take e spesa.
-- **Il mestiere per intero:** tutte le skill di regia, il lessico del cinema, le interviste per ogni forma d'opera.
+- [x] **Foundations:** engine, `/ciak`, approvals with fingerprints, registers, keys, spending cap
+- [ ] **The narrow slice:** a 15-second spot from idea to approved clip, with generation done by hand. It covers idea, style, product sheet, story, storyboard, package and take check
+- [ ] **Model register and first API generation:** a confirmation code before every spend, and the cost written next to every file
+- [ ] **Screen tests:** a shot dictionary, tried model by model
+- [ ] **The board:** a page showing library, productions, storyboard, takes and spending
+- [ ] **The full craft:** every directing skill, the language of cinema, interviews for every form of work
 
-## Licenza
+## License
 
-MIT: puoi usarlo, modificarlo e ridistribuirlo, mantenendo l'avviso di licenza. Il testo è nel file `LICENSE`.
+[MIT](LICENSE): use it, modify it and redistribute it, keeping the license notice.
 
-## Il nome
+## The name
 
-Omaggio a un grande regista italiano. Il progetto non ha legami con lui, con i suoi eredi o con chi ne gestisce l'opera.
+A tribute to a great Italian film director. The project has no connection with him, his heirs or whoever manages his work.
